@@ -7,4 +7,4 @@ ENV PYTHONUNBUFFERED=1
 # Need to change 
 WORKDIR /celery_task
 RUN python3 -m ensurepip && python3 -m pip install celery
-CMD ["celery -A plugins worker -Q qgis --loglevel=DEBUG"]
+CMD ["celery -A plugins qt6validator -Q qgis --loglevel=DEBUG"]

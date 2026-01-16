@@ -134,15 +134,15 @@ services:
   #       internal:
 
   qgis-qt6:
-    container_name: qgis-qt6
+    container_name: qgis-plugins-qgis-qt6
     build:
       context: ${PWD}/../
       dockerfile: dockerize/docker-qt6-validator.dockerfile
     volumes:
       - ../qt6-validator:/celery_task
       - plugins-data:/home/web/shared
-    #working_dir: /celery_task
-    command: sleep infinty
+    working_dir: /celery_task
+    command: celery -A plugins worker -l DEBUG
     environment:
       - RABBITMQ_HOST=rabbitmq
       - CELERY_RESULT_BACKEND=rpc://

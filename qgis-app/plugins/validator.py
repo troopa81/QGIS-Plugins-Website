@@ -236,12 +236,10 @@ def save_zip_to_shared_dir(package, target_dir="/home/web/shared", unzip_dir="/h
 
     os.makedirs(unzip_dir, exist_ok=True)
     
-
     with zipfile.ZipFile(destination_path, 'r') as zip_ref:
         zip_ref.extractall(unzip_dir)
 
-    
-    return destination_path, unzip_dir
+    return unzip_dir
 
 def validator(package, is_new: bool = False):
     """
@@ -310,15 +308,14 @@ def validator(package, is_new: bool = False):
 
     # Save the uploaded zip file to shared directory
     try:
-        _, unzip_dir = save_zip_to_shared_dir(package)
-
+        unzip_dir = save_zip_to_shared_dir(package)
 
         #######################################
         #######################################
         ################# ICI #################
         #################  ⏷  #################
 
-        app.send_task("run_qgis_script", kwargs=unzip_dir)
+        app.send_task("plugins.tasks.run_check_qt6.run_qgis_script", args=[unzip_dir])
         #######################################
         #######################################
         #######################################
